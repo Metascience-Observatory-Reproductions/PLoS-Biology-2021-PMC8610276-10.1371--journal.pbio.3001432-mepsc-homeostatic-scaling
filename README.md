@@ -12,6 +12,10 @@
 
 Balakumar Srinivasan, Sarbani Samaddar, Sivaram V. S. Mylavarapu, James P. Clement, Sourav Banerjee. "Homeostatic scaling is driven by a translation-dependent degradation axis that recruits miRISC remodeling". *PLoS Biology* 19(11): e3001432 (2021). DOI: [10.1371/journal.pbio.3001432](https://doi.org/10.1371/journal.pbio.3001432). Europe PMC: [PMC8610276](https://europepmc.org/article/PMC/PMC8610276).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 S1 Data (`pbio.3001432.s007.xlsx`, PMC Open Access): "Excel spreadsheet containing, in separate sheets, the underlying numerical data and statistical analysis for figure panels 1B, 1C, 1E, 1F, 2C, 2D, 2F, 2G, 3H, 5E, 5F, 6B, 6C, 6E, 7B, 7C, 7E, 7F, 8B, 8C, 8E, 8F, 9B, 9D, 9F, 9G, 10B, 10C, 10E, 10F, 11B, 11C, 12E, 12F, 13B, 13D, 13E, 13F, 13G, 13H, and 13I." Each sheet has one column per condition, then rows "Mean Average", "Standard Deviation" and "Standard Error".
@@ -193,7 +197,3 @@ cd rngdetect_replay_kit && python replay.py && octave --no-gui --quiet replay.m
 ```
 
 **Funding stated** (Funding statement). "This work was supported by Ramalingaswami Fellowship (BT/RLF/Re-entry/32/2011) from the Department of Biotechnology, Government of India (www.dbtindia.gov.in) and core funding by the National Brain Research Centre (www.nbrc.ac.in) to S.B. The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
