@@ -26,13 +26,39 @@ What the paper says the values are (Results): "we measured miniature excitatory 
 
 ```matlab
 rng('default');                    % Mersenne Twister, seed 5489
-u = rand(1022, 1);                 % draws 0..1021 (1-based u(1)..u(1022))
-fig9F_MOV10_2  = 6.4883  + 0.865102  * u(879:890);    % draws 878-889
-fig9F_Control  = 10.4527 + 1.4056908661 * u(891:902); % draws 890-901
-fig9F_MOV10_1  = 7.0598  + 1.279744  * u(903:915);    % draws 902-914
-fig9G_Control  = 5.5565  + 0.740868  * u(916:927);    % draws 915-926
-% ... Fig 9G #2, #1, then Fig 7E (Vehicle, Bicuculline, Rapamycin, Bic+Rapa),
-%     then Fig 7F in the same order: draws 927-1021 (constants in replay.py)
+u = rand(1022, 1);                 % draws 0-1021 (1-based u(1)-u(1022)); each column takes the next unused draws
+
+% Fig 9F (mEPSC amplitudes), in stream order: #2, Control, #1
+fig9F_MOV10_2 = 6.4883  + 0.865102     * u(879:890);    % draws 878-889, 12 cells
+fig9F_Control = 10.4527 + 1.4056908661 * u(891:902);    % draws 890-901, 12 cells
+fig9F_MOV10_1 = 7.0598  + 1.279744     * u(903:915);    % draws 902-914, 13 cells
+
+% Fig 9G (mEPSC frequencies), in stream order: Control, #2, #1
+fig9G_Control = 5.5565  + 0.740868     * u(916:927);    % draws 915-926, 12 cells
+fig9G_MOV10_2 = 5.1324  + 2.370554     * u(928:939);    % draws 927-938, 12 cells
+fig9G_MOV10_1 = 4.9856  + 0.69189      * u(940:952);    % draws 939-951, 13 cells
+
+% Fig 7E (mEPSC amplitudes): Vehicle, Bicuculline, Rapamycin, Bicuculline+Rapamycin
+fig7E_Vehicle     = 10.115  + 1.348668 * u(953:961);    % draws 952-960, 9 cells
+fig7E_Bicuculline = 6.5775  + 0.877    * u(962:969);    % draws 961-968, 8 cells
+fig7E_Rapamycin   = 10.5126 + 1.589358 * u(970:978);    % draws 969-977, 9 cells
+fig7E_BicRapa     = 9.0523  + 1.28019  * u(979:987);    % draws 978-986, 9 cells
+
+% Fig 7F (mEPSC frequencies), same order as Fig 7E
+fig7F_Vehicle     = 4.23    + 0.564    * u(988:996);    % draws 987-995, 9 cells
+fig7F_Bicuculline = 5.005   + 0.667334 * u(997:1004);   % draws 996-1003, 8 cells
+fig7F_Rapamycin   = 4.752   + 1.9008   * u(1005:1013);  % draws 1004-1012, 9 cells
+fig7F_BicRapa     = 4.643   + 0.656622 * u(1014:1022);  % draws 1013-1021, 9 cells
+
+% Control columns re-listed in later sheets: draws 890-901 and 915-926, printed to 5 and 6 decimals
+c_amp  = 10.4527   + 1.405693  * u(891:902);            % amplitudes
+c_freq = 5.5565003 + 0.7408677 * u(916:927);            % frequencies
+fig10B_Control = round(c_amp  * 1e5) / 1e5;             % Fig 10B Control RNAi, 12 cells
+fig11B_Control = round(c_amp  * 1e5) / 1e5;             % Fig 11B Control RNAi, 12 cells (same as Fig 10B)
+fig10C_Control = round(c_freq * 1e6) / 1e6;             % Fig 10C Control RNAi, 12 cells
+fig11C_Control = round(c_freq * 1e6) / 1e6;             % Fig 11C Control RNAi, 12 cells (same as Fig 10C)
+
+disp([fig9F_Control, fig10B_Control]);                  % Fig 9F Control and its re-listed copy
 ```
 
 - **Ranges.** Draws are uniform on [0,1); each column maps them to its own range, such as 6.4883–7.3534 (Fig 9F MOV10 RNAi #2) or 4.23–4.794 (Fig 7F Vehicle). All constants are in `replay.py`.
